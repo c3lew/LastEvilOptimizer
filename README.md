@@ -2,6 +2,8 @@
 
 ![Last Evil Optimizer](preview.jpg)
 
+**Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3857076630
+
 
 A lightweight **Unity Mod Manager (UMM)** performance optimization mod for **Last Evil** (Steam AppID `823910`, Unity `2019.4.17f1`) that fixes the game's core CPU, GC, UI, physics, and rendering bottlenecks without breaking gameplay or animations.
 
@@ -29,7 +31,7 @@ Decompiling `Assembly-CSharp.dll`, `Obi.dll`, and inspecting `LastEvil_Data` rev
 
 ### Option A: Steam Workshop (Recommended)
 1. Install **Unity Mod Manager** for Last Evil (e.g. via the Workshop UMM installer `2682032040` or UMM `0.22.15a` / `0.24.0+`).
-2. Subscribe to **Last Evil Optimizer** on Steam Workshop.
+2. Subscribe to [**Last Evil Optimizer**](https://steamcommunity.com/sharedfiles/filedetails/?id=3857076630) on Steam Workshop.
 3. Launch Last Evil and press **`Ctrl + F10`** to open Unity Mod Manager and verify `Last Evil Optimizer` is active (green).
 4. Optional: Press **`F9`** in-game to toggle the live FPS / frame-time / GC monitor.
 
