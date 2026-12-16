@@ -1,0 +1,7 @@
+<Project>
+  <!-- Copy this file to Directory.Build.props and adjust paths if Steam is installed elsewhere. -->
+  <PropertyGroup>
+    <LastEvilGameDir>C:\Program Files (x86)\Steam\steamapps\common\LastEvil</LastEvilGameDir>
+    <UmmDir>$(LastEvilGameDir)\LastEvil_Data\Managed\UnityModManager</UmmDir>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,11 @@
+"workshopitem"
+{
+	"appid"		"823910"
+	"publishedfileid"		"0"
+	"contentfolder"		"C:\\Users\\User\\project\\LastEvilOptimizer\\dist\\workshop"
+	"previewfile"		"C:\\Users\\User\\project\\LastEvilOptimizer\\preview.png"
+	"visibility"		"2"
+	"title"		"Last Evil Optimizer (Stutter & FPS Fix)"
+	"description"		"Fixes the severe stutters and frame-time spikes in Last Evil (inverted every-31-frame GC.Collect bug, 38K-vertex per-frame CPU BakeMesh in LEVertexFollower, every-frame Battle Canvas rebuild from NicerOutline, Windows per-frame Input.GetJoystickNames stalls, idle ObiFluidRenderer 7-RT passes, multi-solver ObiCollider redundancy, and excessive cubemap shadow point lights). Press Ctrl+F10 to configure presets or F9 for the live performance HUD. Requires Unity Mod Manager (0.22.15a / 0.24.0+). Source: https://github.com/c3lew/LastEvilOptimizer"
+	"changenote"		"v1.0.0 - Initial release"
+}

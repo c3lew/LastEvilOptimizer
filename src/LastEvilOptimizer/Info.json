@@ -1,0 +1,12 @@
+{
+  "Id": "LastEvilOptimizer",
+  "DisplayName": "Last Evil Optimizer",
+  "Author": "c3lew",
+  "Version": "1.0.0",
+  "ManagerVersion": "0.22.15a",
+  "GameVersion": "3.0.0",
+  "AssemblyName": "LastEvilOptimizer.dll",
+  "EntryMethod": "LastEvilOptimizer.Main.Load",
+  "HomePage": "https://github.com/c3lew/LastEvilOptimizer",
+  "Repository": "https://raw.githubusercontent.com/c3lew/LastEvilOptimizer/main/Repository.json"
+}

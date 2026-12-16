@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>LastEvilOptimizer</AssemblyName>
+    <RootNamespace>LastEvilOptimizer</RootNamespace>
+    <Version>1.0.0</Version>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>portable</DebugType>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+
+    <LastEvilGameDir Condition="'$(LastEvilGameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\LastEvil</LastEvilGameDir>
+    <ManagedDir>$(LastEvilGameDir)\LastEvil_Data\Managed</ManagedDir>
+
+    <!-- Auto-detect UMM in game directory first, then Steam Workshop UMM installer package (2682032040). -->
+    <UmmDir Condition="'$(UmmDir)' == '' And Exists('$(ManagedDir)\UnityModManager\UnityModManager.dll')">$(ManagedDir)\UnityModManager</UmmDir>
+    <UmmDir Condition="'$(UmmDir)' == '' And Exists('C:\Program Files (x86)\Steam\steamapps\workshop\content\823910\2682032040\files\0.22.15.0\UMM\UnityModManager.dll')">C:\Program Files (x86)\Steam\steamapps\workshop\content\823910\2682032040\files\0.22.15.0\UMM</UmmDir>
+    <UmmDir Condition="'$(UmmDir)' == '' And Exists('C:\Program Files (x86)\Steam\steamapps\workshop\content\823910\2682032040\files\0.24.0.0\UMM\UnityModManager.dll')">C:\Program Files (x86)\Steam\steamapps\workshop\content\823910\2682032040\files\0.24.0.0\UMM</UmmDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Unity 2019.4 Mono BCL (exact ABI match with shipped game runtime) -->
+    <Reference Include="mscorlib"><HintPath>$(ManagedDir)\mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(ManagedDir)\System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(ManagedDir)\System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Xml"><HintPath>$(ManagedDir)\System.Xml.dll</HintPath><Private>false</Private></Reference>
+
+    <!-- Unity Engine & Game Assemblies -->
+    <Reference Include="UnityEngine"><HintPath>$(ManagedDir)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(ManagedDir)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(ManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(ManagedDir)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(ManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(ManagedDir)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(ManagedDir)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Postprocessing.Runtime"><HintPath>$(ManagedDir)\Unity.Postprocessing.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(ManagedDir)\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Obi"><HintPath>$(ManagedDir)\Obi.dll</HintPath><Private>false</Private></Reference>
+
+    <!-- Unity Mod Manager & Harmony 2 -->
+    <Reference Include="UnityModManager"><HintPath>$(UmmDir)\UnityModManager.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(UmmDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Info.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
