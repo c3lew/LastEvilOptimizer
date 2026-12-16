@@ -1,6 +1,5 @@
 # Last Evil Optimizer
 
-![Last Evil Optimizer](preview.png)
 
 A lightweight **Unity Mod Manager (UMM)** performance optimization mod for **Last Evil** (Steam AppID `823910`, Unity `2019.4.17f1`) that fixes the game's core CPU, GC, UI, physics, and rendering bottlenecks without breaking gameplay or animations.
 
